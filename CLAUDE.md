@@ -25,6 +25,7 @@ Poki 网页小游戏《Launch Pet》（弹射萌宠）：按住蓄力、松开�
   包体：首次下载 6.8 MB（gzip 约 3.1 MB），`tools/compress_textures.py`（调色板 PNG）、宠物贴图 1024、BGM 异步加载。
 - 上线素材：封面 5 版 `art/cover/`（`tools/gen_cover.py`），截图 `art/store/`，英文简介 `art/store/description.md`，
   上传包 `dist/launch-pet-web-<日期>.zip`（`bash tools/build.sh web-mobile false` 后打包）。
+- 源码在 GitHub `chaozou2008/LaunchPet`（公开仓库，`main`）；试玩网页 https://chaozou2008.github.io/LaunchPet/ （`gh-pages` 分支，`bash tools/deploy_pages.sh` 更新，先构建发布包）。
 - 待人工：手机真机测帧率和手感、试听音效、部署（itch.io / Cloudflare Pages 需要登录）、Poki Playtesting 提交。
 
 ## 和 DESIGN.md 不同的地方（以这里为准）
