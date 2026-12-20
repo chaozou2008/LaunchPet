@@ -4,9 +4,9 @@
 export const PHYSICS = {
     gravity: 20,          // 比真实重力大，手感更利落
     drag: 0.0025,         // 二次空气阻力系数：a = -drag * |v| * v
-    restitution: 0.5,     // 落地弹跳保留的垂直速度比例
-    bounceFriction: 0.85, // 每次弹跳保留的水平速度比例
-    rollFriction: 7,      // 地面滚动减速度
+    restitution: 0.55,    // 落地弹跳保留的垂直速度比例
+    bounceFriction: 0.9,  // 每次弹跳保留的水平速度比例
+    rollFriction: 5,      // 地面滚动减速度
     rollThreshold: 2.5,   // 垂直速度低于这个值不再弹起，转为滚动
     stopSpeed: 0.4,       // 滚动速度低于这个值判定停止
     radius: 0.7,          // 主角碰撞半径（模型最长边 1 米，显示时放大 1.4 倍）
@@ -14,7 +14,7 @@ export const PHYSICS = {
 };
 
 export const LAUNCH = {
-    baseSpeed: 31,        // 0 级弹弓的初速度
+    baseSpeed: 27,        // 0 级弹弓的初速度（第 1 局约 100 米，见 tools/sim/sim.mjs）
     minAngle: 20,
     maxAngle: 70,
     swingPeriod: 1.6,     // 角度从 20° 摆到 70° 再回来的周期（秒）
@@ -41,6 +41,11 @@ export const BACKDROP: Record<string, { texture: string; transparent: boolean; d
         // 前景虚化草丛：离镜头很近、滚得最快，只露出画面底部，盖住地面前沿
         { texture: 'textures/bg_fg', transparent: true, depth: 4, parallax: 0.08, lift: -0.42 },
     ],
+    snow: [
+        { texture: 'textures/bg_far_snow', transparent: false, depth: 120, parallax: 0.0015, lift: 0.08 },
+        { texture: 'textures/bg_mid_snow', transparent: true, depth: 90, parallax: 0.005, lift: -0.06 },
+        { texture: 'textures/bg_fg_snow', transparent: true, depth: 4, parallax: 0.08, lift: -0.42 },
+    ],
 };
 
 export const WORLD = {
@@ -59,21 +64,21 @@ export type UpgradeId = 'power' | 'aero' | 'bounce' | 'glider' | 'rocket' | 'mag
 
 /** 升级项（DESIGN.md「升级项」表）。price(lv) = round(base * growth^lv)，lv 为当前等级 */
 export const UPGRADES: { id: UpgradeId; name: string; desc: string; max: number; base: number; growth: number }[] = [
-    { id: 'power', name: 'POWER', desc: '+8% launch speed', max: 20, base: 40, growth: 1.35 },
-    { id: 'aero', name: 'AERO', desc: '-5% air drag', max: 15, base: 60, growth: 1.4 },
-    { id: 'bounce', name: 'BOUNCE', desc: '+4% bounce', max: 15, base: 80, growth: 1.4 },
-    { id: 'glider', name: 'GLIDER', desc: 'Hold to glide', max: 10, base: 300, growth: 1.5 },
-    { id: 'rocket', name: 'ROCKET', desc: 'Hold to boost', max: 10, base: 800, growth: 1.5 },
-    { id: 'magnet', name: 'MAGNET', desc: '+15% coin reach', max: 10, base: 200, growth: 1.45 },
+    { id: 'power', name: 'POWER', desc: '+10% launch speed', max: 25, base: 40, growth: 1.15 },
+    { id: 'aero', name: 'AERO', desc: '-5% air drag', max: 20, base: 60, growth: 1.18 },
+    { id: 'bounce', name: 'BOUNCE', desc: '+4% bounce', max: 20, base: 80, growth: 1.18 },
+    { id: 'glider', name: 'GLIDER', desc: 'Hold to glide', max: 12, base: 120, growth: 1.25 },
+    { id: 'rocket', name: 'ROCKET', desc: 'Hold to boost', max: 12, base: 300, growth: 1.25 },
+    { id: 'magnet', name: 'MAGNET', desc: '+15% coin reach', max: 12, base: 120, growth: 1.22 },
 ];
 
 export const UPGRADE_FX = {
-    powerPerLevel: 0.08,
+    powerPerLevel: 0.1,
     aeroPerLevel: 0.05,
     bouncePerLevel: 0.04,
-    gliderBase: 1.0,          // 1 级滑翔时间（秒），之后每级 +0.5
-    gliderPerLevel: 0.5,
-    gliderFall: 2.5,          // 滑翔时最大下落速度
+    gliderBase: 1.5,          // 1 级滑翔时间（秒），之后每级 +0.6
+    gliderPerLevel: 0.6,
+    gliderFall: 2.0,          // 滑翔时最大下落速度
     rocketBase: 1.0,          // 1 级燃料（秒），之后每级 +20%
     rocketPerLevel: 0.2,
     rocketThrust: 30,         // 推力加速度
@@ -82,7 +87,7 @@ export const UPGRADE_FX = {
 };
 
 export const ECONOMY = {
-    coinsPerMeter: 0.6,       // 金币 ≈ 距离 × 0.6 + 拾取金币（10 局自动试玩后从 0.5 调高）
+    coinsPerMeter: 1.4,       // 金币 = 距离 × 1.4 + 拾取金币（tools/sim/sim.mjs：第 1 局 78 m、每局约 26 s、中位数第 21 局到 1000 m）
     pickupValue: 1,
     recordBonus: 0.25,        // 破纪录额外 +25%
 };
@@ -122,8 +127,51 @@ export const SEGMENTS: { minDistance: number; items: SegmentItem[] }[] = [
 /** 宠物（纯外观，DESIGN.md「皮肤」）。id = 模型名（resources/models/<id>.glb），头像在 textures/pets/<id>.png */
 export const PETS: { id: string; name: string; price: number }[] = [
     { id: 'pet_hamster', name: 'HAMSTER', price: 0 },
-    { id: 'pet_cat', name: 'KITTY', price: 300 },
-    { id: 'pet_penguin', name: 'PENGUIN', price: 600 },
-    { id: 'pet_pig', name: 'PIGGY', price: 1000 },
-    { id: 'pet_pufferfish', name: 'PUFFER', price: 1500 },
+    { id: 'pet_cat', name: 'KITTY', price: 500 },
+    { id: 'pet_penguin', name: 'PENGUIN', price: 1000 },
+    { id: 'pet_pig', name: 'PIGGY', price: 2000 },
+    { id: 'pet_pufferfish', name: 'PUFFER', price: 3000 },
 ];
+
+// ---------------------------------------------------------------------------
+// 地图（DESIGN.md「地图与目标」；太空地图按决定不做）
+// ---------------------------------------------------------------------------
+
+export type MapId = 'meadow' | 'snow';
+
+export interface MapDef {
+    id: MapId;
+    name: string;
+    unlock: number;              // 单局最佳达到多少米解锁
+    backdrop: string;            // BACKDROP 的键
+    ground: string;              // 地面贴图（resources 路径）
+    lip: string; dirt: string; dirtDark: string;   // 地面前沿、土层断面颜色
+    trees: string[];             // 后排贴片（textures/sprites/<name>）
+    bushes: string[];            // 中排 / 前排贴片
+    models: Partial<Record<ItemKind, string>>;      // 道具模型替换（雪山：仙人掌 → 雪人）
+    rollFriction: number;        // 地面滚动减速度（冰雪更滑）
+    bounceFriction: number;      // 每次落地保留的水平速度
+    sky: string;                 // 相机清屏色（背景图没铺到的地方）
+    sun: string;                 // 主光颜色
+}
+
+export const MAPS: Record<MapId, MapDef> = {
+    meadow: {
+        id: 'meadow', name: 'MEADOW', unlock: 0, backdrop: 'meadow', ground: 'textures/grass',
+        lip: '#62b445', dirt: '#c98d55', dirtDark: '#a8703f',
+        trees: ['tree_0', 'pine_0', 'tree_1', 'pine_1', 'tree_2', 'pine_2', 'tree_3', 'pine_3'],
+        bushes: ['bush_0', 'bush_2', 'bush_4', 'bush_5'],
+        models: {},
+        rollFriction: 5, bounceFriction: 0.9, sky: '#9fd4ff', sun: '#fff4e2',
+    },
+    snow: {
+        id: 'snow', name: 'SNOWY PEAKS', unlock: 1000, backdrop: 'snow', ground: 'textures/snow',
+        lip: '#eaf4ff', dirt: '#a9bfd9', dirtDark: '#8aa3c4',
+        trees: ['snowpine_0', 'snowpine_1', 'snowpine_2', 'snowpine_3'],
+        bushes: ['snowbit_0', 'snowbit_1', 'snowbit_2', 'snowbit_3', 'snowbit_4', 'snowbit_5'],
+        models: { cactus: 'snowman' },
+        rollFriction: 2.2, bounceFriction: 0.93, sky: '#cfe6ff', sun: '#eef4ff',
+    },
+};
+
+export const MAP_ORDER: MapId[] = ['meadow', 'snow'];

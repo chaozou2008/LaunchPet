@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // 无头 Chrome 测试工具（只用 Node 自带的 fetch / WebSocket，不装依赖）。
-//   node tools/web/cdp.mjs start                    启动无头 Chrome（390x844，端口 9334，静音）并打开游戏
+//   node tools/web/cdp.mjs start                    启动无头 Chrome（默认 1280x720，环境变量 WINDOW=720,1280 可改竖屏；端口 9334，静音）并打开游戏
 //   node tools/web/cdp.mjs eval "<js 表达式>"         在游戏页面里执行（支持 await），打印 JSON 结果
 //   node tools/web/cdp.mjs evalfile <file.js>        同上，从文件读脚本
 //   node tools/web/cdp.mjs shot <out.png>            截图
+//   node tools/web/cdp.mjs click <x> <y>            点击视口坐标
 //   node tools/web/cdp.mjs reload | stop
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -49,7 +50,7 @@ async function evaluate(expr) {
 if (cmd === 'start') {
     fs.mkdirSync(PROFILE, { recursive: true });
     const p = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${PROFILE}`,
-        '--window-size=1280,720', '--force-device-scale-factor=1', '--autoplay-policy=no-user-gesture-required', '--mute-audio',
+        `--window-size=${process.env.WINDOW || '1280,720'}`, '--force-device-scale-factor=1', '--autoplay-policy=no-user-gesture-required', '--mute-audio',
         '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', URL],
         { detached: true, stdio: 'ignore' });
     p.unref();
@@ -63,6 +64,16 @@ if (cmd === 'start') {
     const data = await session(async (send) => (await send('Page.captureScreenshot', { format: 'png' })).result.data);
     fs.writeFileSync(arg, Buffer.from(data, 'base64'));
     console.log('saved', arg);
+} else if (cmd === 'click') {
+    // node tools/web/cdp.mjs click <x> <y>   （视口像素坐标，按下-抬起一次）
+    const [x, y] = [Number(process.argv[3]), Number(process.argv[4])];
+    await session(async (send) => {
+        for (const type of ['mousePressed', 'mouseReleased']) {
+            await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+            await new Promise((r) => setTimeout(r, 60));
+        }
+    });
+    console.log('clicked', x, y);
 } else if (cmd === 'reload') {
     await session((send) => send('Page.navigate', { url: URL }));
     console.log('reloaded');

@@ -32,7 +32,7 @@ PALETTE = {
     "leaf": (0.42, 0.80, 0.28), "leaf_light": (0.62, 0.90, 0.34), "leaf_dark": (0.26, 0.62, 0.24),
     "pine": (0.18, 0.58, 0.38), "pine_light": (0.26, 0.70, 0.45),
     "grass": (0.50, 0.82, 0.30), "glass": (0.50, 0.88, 1.00),
-    "cactus": (0.36, 0.72, 0.36), "cactus_dark": (0.18, 0.45, 0.22), "pink": (1.00, 0.55, 0.72),
+    "snow": (0.96, 0.98, 1.00), "cactus": (0.36, 0.72, 0.36), "cactus_dark": (0.18, 0.45, 0.22), "pink": (1.00, 0.55, 0.72),
 }
 _mats = {}
 
@@ -349,6 +349,28 @@ def cube_obj(m, sx, sy, sz):
     o.scale = (sx, sy, sz)
     return set_mats(o, m)
 
+def make_snowman():
+    """Cute snowman obstacle: three snow balls, carrot nose, coal eyes / buttons, striped scarf, twig arms."""
+    sn, coal, carrot = mat("snow", 0.9), mat("navy", 0.6), mat("orange", 0.6)
+    parts = [sphere(0.5, sn, loc=(0, 0, 0.45), scale=(1, 1, 0.92), segs=20, rings=12),
+             sphere(0.36, sn, loc=(0, 0, 1.12), segs=18, rings=10),
+             sphere(0.27, sn, loc=(0, 0, 1.62), segs=16, rings=10)]
+    for x in (-0.1, 0.1):
+        parts.append(sphere(0.04, coal, loc=(x, -0.24, 1.7), segs=8, rings=6))
+    parts.append(cone_between((0, -0.24, 1.62), (0, -0.52, 1.6), 0.055, 0.005, 10, carrot))
+    for z in (1.0, 1.15, 1.3):
+        parts.append(sphere(0.035, coal, loc=(0, -0.345 - (0.02 if z == 1.15 else 0), z), segs=8, rings=6))
+    scarf = torus(0.3, 0.07, 18, 6, [mat("red", 0.6), mat("leaf", 0.7)], loc=(0, 0, 1.42))
+    stripe(scarf, 8)
+    parts.append(scarf)
+    parts.append(cone_between((0.12, -0.27, 1.4), (0.22, -0.34, 1.12), 0.06, 0.05, 6, mat("red", 0.6)))   # scarf tail
+    for s_ in (1, -1):
+        sh = Vector((s_ * 0.33, 0, 1.2))
+        tip = Vector((s_ * 0.75, 0, 1.5))
+        parts.append(cone_between(sh, tip, 0.03, 0.02, 5, mat("wood_dark", 0.8)))
+        parts.append(cone_between(tip.lerp(sh, 0.3), tip.lerp(sh, 0.3) + Vector((s_ * 0.12, 0, 0.12)), 0.018, 0.01, 4, mat("wood_dark", 0.8)))
+    return finalize(parts, "snowman", 45)
+
 def make_cactus():
     """Cute rounded cactus with two arms, a pink flower on top, dark green ribs suggested by toon outline."""
     g, gd = mat("cactus", 0.8), mat("cactus_dark", 0.8)
@@ -523,7 +545,7 @@ def setup_render(objs):
 def main():
     reset()
     builders = [make_coin, make_boost_ring, make_mushroom, make_trampoline, make_slingshot,
-                make_rock, make_tree_round, make_tree_pine, make_rocket, make_cactus, make_glider, make_coin_lite]
+                make_rock, make_tree_round, make_tree_pine, make_rocket, make_cactus, make_glider, make_coin_lite, make_snowman]
     objs = []
     for b in builders:
         o = b()

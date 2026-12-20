@@ -28,6 +28,13 @@ ITEMS = {
                 "each fully visible from trunk base to tip, side view, " + MAGENTA, PAINT),
     "bushes_a": ("six separate small cute round cartoon bushes and flower clumps with pink white and yellow flowers, arranged in "
                  "two rows with wide empty gaps between every item, side view, " + MAGENTA, PAINT),
+    "fg_snow": ("foreground layer seen from ground level: soft out-of-focus blurred snow drifts, frosty white grass tufts and small "
+                "snowy bushes along the bottom edge, filling only the bottom third of the image with an uneven top silhouette, "
+                "the upper two thirds is " + MAGENTA, PAINT + ", shallow depth of field, blurry, winter"),
+    "snowpines_a": ("four separate cute cartoon pine trees heavily covered with soft white snow on their layered branches, standing in a "
+                    "row with wide empty gaps, each fully visible from trunk base to tip, side view, " + MAGENTA, PAINT + ", winter"),
+    "snowbits_a": ("six separate small winter items arranged in two rows with wide empty gaps: snow-covered round bushes, a small icy "
+                   "blue rock with snow cap, a little snow mound with a few frosty grass blades, side view, " + MAGENTA, PAINT + ", winter"),
     "coin_icon": ("one single shiny thick gold coin with a raised star emblem, game UI icon, front view, centered, " + MAGENTA,
                   "glossy casual mobile game icon, bold readable shape"),
 }

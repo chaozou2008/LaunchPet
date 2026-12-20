@@ -54,7 +54,7 @@
             "_value": true
           },
           "particle": {
-            "_value": true
+            "_value": false
           },
           "physics": {
             "_value": false,
@@ -201,7 +201,6 @@
           "gfx-webgl2",
           "graphics",
           "legacy-pipeline",
-          "particle",
           "primitive",
           "profiler",
           "tween",

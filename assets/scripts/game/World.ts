@@ -1,15 +1,9 @@
 import { Material, Node, Texture2D, Vec4 } from 'cc';
-import { WORLD } from '../config/balance';
+import { MapDef, WORLD } from '../config/balance';
 import { billboard, blobShadow, box, boxWith, cylinder, loadSprite, node3d, toonHex, toonMat } from './Art';
 
-const GRASS = '#8bd65f';               // 没有草地贴图时的颜色
-const GRASS_TILE = 4;                  // 草地贴图每 4 米重复一次
-const LIP = '#62b445';                 // 草皮前沿
-const DIRT = '#c98d55';                // 土层断面
-const DIRT_DARK = '#a8703f';
-
-const TREES = ['tree_0', 'pine_0', 'tree_1', 'pine_1', 'tree_2', 'pine_2', 'tree_3', 'pine_3'];
-const BUSHES = ['bush_0', 'bush_2', 'bush_4', 'bush_5'];   // bush_1 / bush_3 的粉花抠图后半透明，不用
+const GRASS = '#8bd65f';               // 没有地面贴图时的颜色
+const GRASS_TILE = 4;                  // 地面贴图每 4 米重复一次
 
 interface Row { nodes: Node[]; gap: number; z: (i: number) => number }
 
@@ -25,16 +19,16 @@ export class World {
     private rows: Row[] = [];
     private firstTile = NaN;
 
-    constructor(parent: Node, grassTex: Texture2D | null) {
+    constructor(parent: Node, grassTex: Texture2D | null, private map: MapDef) {
         this.root = node3d('World', parent);
         const L = WORLD.tileLength, D = WORLD.groundDepth;
         const grass = this.grassMat(grassTex, L, D);
         for (let i = 0; i < WORLD.tilesAhead + 4; i++) {
             const t = node3d('tile', this.root);
             boxWith(t, L, 0.5, D, grass);
-            box(t, L, 0.35, 0.4, LIP).setPosition(0, 0.1, D / 2 + 0.05);   // 顶面略高出草皮，像一圈草边
-            box(t, L, 30, D - 0.4, DIRT).setPosition(0, -15.25, -0.2);
-            box(t, L, 0.5, 0.05, DIRT_DARK).setPosition(0, -1.6, D / 2 - 0.15);   // 土层里的一道深色岩层
+            box(t, L, 0.35, 0.4, map.lip).setPosition(0, 0.1, D / 2 + 0.05);   // 顶面略高出地面，像一圈草边 / 雪檐
+            box(t, L, 30, D - 0.4, map.dirt).setPosition(0, -15.25, -0.2);
+            box(t, L, 0.5, 0.05, map.dirtDark).setPosition(0, -1.6, D / 2 - 0.15);   // 断面里的一道深色层
             this.tiles.push(t);
         }
         for (let i = 0; i < 4; i++) this.markers.push(this.makeMarker());
@@ -72,13 +66,15 @@ export class World {
     }
 
     private async loadSprites() {
+        const TREES = this.map.trees, BUSHES = this.map.bushes;
         const trees = await Promise.all(TREES.map(loadSprite));
         const bushes = await Promise.all(BUSHES.map(loadSprite));
+        if (!this.root.isValid) return;   // 加载期间切了地图
         const [back, mid, front] = this.rows;
         back.nodes.forEach((n, i) => {
             const sp = trees[i % trees.length];
             if (!sp) return;
-            const pine = TREES[i % TREES.length].startsWith('pine');
+            const pine = TREES[i % TREES.length].indexOf('pine') >= 0;
             const h = (pine ? 3.8 : 3.0) + ((i * 37) % 10) / 12;
             billboard(n, sp, h);
             blobShadow(n, h * 0.55).setPosition(0, 0.02, 0);

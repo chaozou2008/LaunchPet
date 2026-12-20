@@ -20,6 +20,12 @@ export class Backdrop {
 
     constructor(private camNode: Node, private fov: number) {}
 
+    /** 换地图前清掉当前的背景层 */
+    clear() {
+        for (const l of this.layers) l.node.destroy();
+        this.layers.length = 0;
+    }
+
     async load(map: string) {
         const defs = BACKDROP[map];
         for (const d of defs) {

@@ -19,6 +19,7 @@ RAW = os.path.join(ROOT, "art", "tripo_raw")
 OUT = os.path.join(ROOT, "art", "models")
 MAX_TRIS = 5000
 TARGET_SIZE = 1.0
+MAX_TEX = 1024
 
 def tri_count(o):
     return sum(len(p.vertices) - 2 for p in o.data.polygons)
@@ -56,6 +57,10 @@ def process(path):
     name = os.path.splitext(os.path.basename(path))[0]
     o.name = me.name = name
 
+    # 贴图降到 1024（宠物在屏幕上很小，看不出差别；单个 GLB 从约 450 KB 降到约 150 KB）
+    for img in bpy.data.images:
+        if img.size[0] > MAX_TEX:
+            img.scale(MAX_TEX, MAX_TEX)
     imgs = [(img.name, img.size[0], img.size[1]) for img in bpy.data.images if img.size[0]]
     dims = [round(max(c) - min(c), 3) for c in (xs, ys, zs)]
     out = os.path.join(OUT, name + ".glb")

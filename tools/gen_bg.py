@@ -26,6 +26,14 @@ PROMPTS = {
     "grass_a": "seamless tileable texture of stylized cartoon grass ground seen from directly above, soft hand-painted look, "
                "bright fresh green with subtle lighter and darker patches, tiny grass tufts, a few very small white and yellow flowers, "
                "even lighting, no shadows, no perspective, flat texture fills the whole image",
+    "far_snow": "pale icy blue sky with soft white clouds, a distant range of tall snowy mountains with sharp white peaks and soft "
+                "lavender shadows fading into haze, gentle snowy hills along the bottom edge, horizon in the lower third, crisp winter day",
+    "mid_snow": "side view of rolling snowy hills covered in soft white snow with clusters of snow-covered cartoon pine trees and a few "
+                "icy rocks, the hills fill the lower half of the image and touch the bottom edge, upper half is a perfectly flat solid "
+                "pure magenta #FF00FF background with no gradient, crisp silhouette edges against the magenta",
+    "snow_ground": "seamless tileable texture of stylized cartoon snow ground seen from directly above, soft hand-painted look, "
+                   "white and very pale blue snow with gentle soft bumps, a few small icy sparkles and tiny blue ice patches, "
+                   "even lighting, no shadows, no perspective, flat texture fills the whole image",
     "mid_b": "side view of gentle green meadow hills with clusters of low-poly style pine trees and round trees, some rocks, "
              "the hills fill the lower half of the image and touch the bottom edge, upper half is a perfectly flat solid pure magenta "
              "#FF00FF background with no gradient, crisp silhouette edges against the magenta",

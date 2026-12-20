@@ -78,6 +78,8 @@ cut("trees_a", "tree")
 cut("pines_a", "pine")
 cut("bushes_a", "bush", 256)
 cut("coin_icon", "coin", 256)
+cut("snowpines_a", "snowpine")
+cut("snowbits_a", "snowbit", 256)
 
 # foreground layer: same 2:1 treatment as the other backdrop layers
 fg = Image.open(GEN / "fg_a.jpg").convert("RGB")
@@ -85,3 +87,7 @@ w, h = fg.size
 fg = fg.crop((0, h - w // 2, w, h)).resize((2048, 1024), Image.LANCZOS)
 key(fg, 3).save(ROOT / "assets" / "resources" / "textures" / "bg_fg.png", optimize=True)
 print("bg_fg ok")
+fg = Image.open(GEN / "fg_snow.jpg").convert("RGB")
+fg = fg.crop((0, h - w // 2, w, h)).resize((2048, 1024), Image.LANCZOS)
+key(fg, 3).save(ROOT / "assets" / "resources" / "textures" / "bg_fg_snow.png", optimize=True)
+print("bg_fg_snow ok")

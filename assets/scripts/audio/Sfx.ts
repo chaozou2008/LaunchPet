@@ -29,10 +29,14 @@ export const Sfx = {
         fx = n.addComponent(AudioSource);
         music = n.addComponent(AudioSource);
         loop = n.addComponent(AudioSource);
-        await Promise.all(NAMES.map(load));
-        music.clip = clips.get('bgm') ?? null;
+        // 背景音乐（364 KB）不等：进游戏后再加载，减少首次下载；加载完如果已经解锁就开始播
+        await Promise.all(NAMES.filter((n) => n !== 'bgm').map(load));
         music.loop = true;
         music.volume = 0.35;
+        void load('bgm').then(() => {
+            music!.clip = clips.get('bgm') ?? null;
+            if (unlocked && !muted && !suspended) music!.play();
+        });
         loop.clip = clips.get('rocket') ?? null;
         loop.loop = true;
         loop.volume = 0.45;

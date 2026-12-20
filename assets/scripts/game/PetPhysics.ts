@@ -20,6 +20,8 @@ export class PetPhysics {
     lastImpact = 0;
 
     drag = PHYSICS.drag;
+    rollFriction = PHYSICS.rollFriction;
+    bounceFriction = PHYSICS.bounceFriction;
     restitution = PHYSICS.restitution;
     /** 按住时为 true：有火箭燃料就推进，否则有滑翔时间就滑翔 */
     holding = false;
@@ -125,12 +127,12 @@ export class PetPhysics {
             if (!this.rolling && -this.vy > P.rollThreshold) {
                 this.lastImpact = -this.vy;
                 this.vy = -this.vy * this.restitution;
-                this.vx *= P.bounceFriction;
+                this.vx *= this.bounceFriction;
                 this.bouncedThisStep = true;
             } else {
                 this.rolling = true;
                 this.vy = 0;
-                this.vx = Math.max(0, this.vx - P.rollFriction * dt);
+                this.vx = Math.max(0, this.vx - this.rollFriction * dt);
                 if (this.vx < P.stopSpeed) {
                     this.vx = 0;
                     this.stopped = true;

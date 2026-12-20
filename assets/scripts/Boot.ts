@@ -3,7 +3,8 @@ import {
     input, Input, KeyCode, Layers, Node, profiler, ResolutionPolicy, screen, UITransform, Vec3, Vec4, view,
 } from 'cc';
 import { Sfx } from './audio/Sfx';
-import { ECONOMY, LAUNCH, PETS, UpgradeId, UPGRADES } from './config/balance';
+import { Ads, Platform } from './platform';
+import { ECONOMY, LAUNCH, MAP_ORDER, MapDef, MapId, MAPS, PETS, UpgradeId, UPGRADES } from './config/balance';
 import { initArt, loadTexture, node3d } from './game/Art';
 import { Backdrop } from './game/Backdrop';
 import { CameraRig, FOV } from './game/CameraRig';
@@ -27,6 +28,9 @@ const { ccclass } = _decorator;
 
 class LaunchPet {
     private state = GameState.Menu;
+    private map!: MapDef;
+    private worldRoot!: Node;
+    private light!: DirectionalLight;
     private physics = new PetPhysics();
     private stats!: RunStats;
     private rig!: CameraRig;
@@ -47,10 +51,12 @@ class LaunchPet {
     private tmp = new Vec3();
     private tmp2 = new Vec3();
     private recordHit = false;   // 本局已经越过最佳纪录
+    private freeRocket = false;  // 看广告换来的下一局免费火箭（3 级）
     private slow = 0;            // 破纪录慢动作剩余时间
 
     async start() {
         await initArt();
+        await Platform.init();
         Save.load();
         const win = screen.windowSize;
         const portrait = win.height > win.width;
@@ -75,11 +81,10 @@ class LaunchPet {
         this.rig = new CameraRig(worldRoot);
         this.rig.portraitBoost = portrait ? 1.7 : 1;
         void this.rig.enablePostProcess();
+        this.worldRoot = worldRoot;
+        this.light = light;
         this.backdrop = new Backdrop(this.rig.node, FOV);
-        await this.backdrop.load('meadow');
-        this.world = new World(worldRoot, await loadTexture('textures/grass'));
-        this.course = new Course(worldRoot);
-        await this.course.load();
+        await this.applyMap(Save.data.map);
         this.launcher = new Launcher(worldRoot);
         this.trail = new Trail(worldRoot);
         this.dust = new Dust(worldRoot, await loadTexture('textures/dot'));
@@ -122,7 +127,18 @@ class LaunchPet {
         input.on(Input.EventType.MOUSE_UP, () => this.release());
         input.on(Input.EventType.KEY_DOWN, (e: EventKeyboard) => { if (e.keyCode === KeyCode.SPACE) this.press(); });
         input.on(Input.EventType.KEY_UP, (e: EventKeyboard) => { if (e.keyCode === KeyCode.SPACE) this.release(); });
-        game.on(CCGame.EVENT_HIDE, () => this.release());
+        // 切到后台（切标签页、接电话）：松开按键、暂停、静音；回来时恢复（广告期间由 Ads 自己管理）
+        game.on(CCGame.EVENT_HIDE, () => {
+            this.release();
+            if (Ads.busy) return;
+            director.pause();
+            Sfx.suspend(true);
+        });
+        game.on(CCGame.EVENT_SHOW, () => {
+            if (Ads.busy) return;
+            director.resume();
+            Sfx.suspend(false);
+        });
 
         // 每帧更新：挂一个组件拿到 update(dt)
         scene.addChild(new Node('Loop'));
@@ -135,6 +151,8 @@ class LaunchPet {
         };
         reapply();
         director.once(Director.EVENT_AFTER_DRAW, reapply);
+        Platform.loadingFinished();
+        console.log(`[boot] ready, platform=${Platform.name}`);
 
         // 调试 / 自动测试接口（无头 Chrome 用 tools/web/cdp.mjs 调用）
         const g = this;
@@ -155,7 +173,40 @@ class LaunchPet {
             get coins() { return Save.data.coins; },
             get runCoins() { return g.runCoins; },
             get save() { return JSON.parse(JSON.stringify(Save.data)); },
+            get map() { return g.map.id; },
+            setBest: (m: number) => { Save.data.best = m; Save.save(); g.hud.setBest(m); },
+            switchMap: (id: MapId) => g.switchMap(id),
+            /** 游戏加速（数值模拟用）：director 的时间缩放 */
+            speed: (k: number) => director.getScheduler().setTimeScale(k),
         };
+    }
+
+    // ---------- 地图 ----------
+
+    /** 搭建某张地图的地面、装饰、背景、道具，并设置地面摩擦和光色 */
+    private async applyMap(id: MapId) {
+        const m = MAPS[id];
+        this.map = m;
+        this.world?.root.destroy();
+        this.course?.root.destroy();
+        this.backdrop.clear();
+        await this.backdrop.load(m.backdrop);
+        this.world = new World(this.worldRoot, await loadTexture(m.ground), m);
+        this.course = new Course(this.worldRoot, m);
+        await this.course.load();
+        this.physics.rollFriction = m.rollFriction;
+        this.physics.bounceFriction = m.bounceFriction;
+        this.rig.cam.clearColor = new Color().fromHEX(m.sky);
+        this.light.color = new Color().fromHEX(m.sun);
+    }
+
+    private async switchMap(id: MapId) {
+        if (id === this.map.id || Save.data.best < MAPS[id].unlock) return;
+        Save.data.map = id;
+        Save.save();
+        await this.applyMap(id);
+        this.resetScene();
+        this.showMenu();
     }
 
     // ---------- 界面切换 ----------
@@ -167,14 +218,20 @@ class LaunchPet {
 
     private showMenu() {
         this.state = GameState.Menu;
+        Platform.gameplayStop();
         this.hud.setHint('');
         this.closeScreen();
         this.hud.setSoundButton(true);
-        this.screen = menuScreen(this.overlay, () => this.toAim(), () => this.showShop('upgrades'));
+        this.screen = menuScreen(this.overlay, () => this.toAim(), () => this.showShop('upgrades'), {
+            maps: MAP_ORDER.map((id) => ({ id, name: MAPS[id].name, unlock: MAPS[id].unlock, locked: Save.data.best < MAPS[id].unlock })),
+            current: this.map.id,
+            onPick: (id) => { void this.switchMap(id); },
+        });
     }
 
     private showShop(tab: ShopTab = 'upgrades') {
         this.state = GameState.Shop;
+        Platform.gameplayStop();
         this.hud.setHint('');
         this.closeScreen();
         this.hud.setSoundButton(true);
@@ -182,7 +239,24 @@ class LaunchPet {
             buyUpgrade: (id) => this.buy(id),
             buyPet: (id) => this.buyPet(id),
             selectPet: (id) => this.selectPet(id),
-            launch: () => this.toAim(),
+            launch: () => { void this.nextRun(); },
+            freeCoins: async () => {
+                const need = Math.min(...UPGRADES.filter((u) => Save.data.levels[u.id] < u.max).map((u) => priceOf(u.id, Save.data.levels[u.id])));
+                const gift = Math.max(30, need - Save.data.coins);
+                if (!(await Ads.rewarded())) return 0;
+                Save.data.coins += gift;
+                Save.save();
+                this.hud.setCoins(Save.data.coins);
+                Sfx.play('buy');
+                return gift;
+            },
+            adPet: async (id) => {
+                if (!(await Ads.rewarded())) return false;
+                if (Save.data.pets.indexOf(id) < 0) Save.data.pets.push(id);
+                Save.save();
+                Sfx.play('buy');
+                return true;
+            },
         });
     }
 
@@ -219,6 +293,14 @@ class LaunchPet {
         return true;
     }
 
+    /** 从结算 / 商店开始下一局：先放插屏广告（Poki 自己控制频率，可能直接返回） */
+    private async nextRun() {
+        if (Ads.busy) return;
+        this.closeScreen();
+        await Ads.interstitial();
+        this.toAim();
+    }
+
     /** 回到弹弓前（新的一局） */
     private toAim() {
         this.closeScreen();
@@ -230,6 +312,10 @@ class LaunchPet {
 
     private resetScene() {
         this.stats = statsFor(Save.data.levels);
+        if (this.freeRocket) {
+            const lv = { ...Save.data.levels, rocket: Math.max(3, Save.data.levels.rocket) };
+            this.stats.rocketFuel = statsFor(lv).rocketFuel;
+        }
         this.physics.applyStats(this.stats);
         this.physics.reset(LAUNCH.pouch.x, LAUNCH.pouch.y);
         this.course.magnet = this.stats.magnet;
@@ -279,6 +365,8 @@ class LaunchPet {
         this.physics.reset(p.x, p.y);
         this.physics.applyStats(this.stats);
         this.physics.launch(this.stats.speed, this.launcher.angle);
+        this.freeRocket = false;   // 免费火箭只管一局
+        Platform.gameplayStart();
         this.launcher.release();
         this.course.attract = true;
         Sfx.play('launch');
@@ -385,6 +473,7 @@ class LaunchPet {
 
     private finish(meters: number) {
         this.state = GameState.Result;
+        Platform.gameplayStop();
         this.holding = false;
         this.physics.holding = false;
         this.course.attract = false;
@@ -393,6 +482,7 @@ class LaunchPet {
         Sfx.setLoop(false);
         this.hud.setHint('');
         const newBest = meters > Save.data.best;
+        const unlocked = MAP_ORDER.filter((id) => Save.data.best < MAPS[id].unlock && meters >= MAPS[id].unlock).map((id) => MAPS[id].name);
         const distanceCoins = Math.floor(meters * ECONOMY.coinsPerMeter);
         const pickupCoins = this.runCoins;
         const bonus = newBest && Save.data.runs > 0 ? Math.floor((distanceCoins + pickupCoins) * ECONOMY.recordBonus) : 0;
@@ -407,8 +497,22 @@ class LaunchPet {
             if (this.state !== GameState.Result) return;
             this.closeScreen();
             this.hud.setSoundButton(true);
-            this.screen = resultScreen(this.overlay, { meters, distanceCoins, pickupCoins, bonus, newBest },
-                () => this.showShop(), () => this.toAim());
+            this.screen = resultScreen(this.overlay, { meters, distanceCoins, pickupCoins, bonus, newBest, unlocked: unlocked[0] },
+                () => this.showShop(), () => { void this.nextRun(); }, {
+                    double: async () => {
+                        if (!(await Ads.rewarded())) return false;
+                        Save.data.coins += distanceCoins + pickupCoins + bonus;
+                        Save.save();
+                        this.hud.setCoins(Save.data.coins);
+                        Sfx.play('buy');
+                        return true;
+                    },
+                    freeRocket: Save.data.levels.rocket > 0 ? undefined : async () => {
+                        if (!(await Ads.rewarded())) return false;
+                        this.freeRocket = true;
+                        return true;
+                    },
+                });
         }, 650);
         void id;
     }

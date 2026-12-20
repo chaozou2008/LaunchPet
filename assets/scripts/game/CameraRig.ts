@@ -98,7 +98,7 @@ export class CameraRig {
     private target(x: number, y: number, speed: number, pos: Vec3, look: Vec3) {
         const h = Math.max(0, y);
         const dist = (this.baseDistance + speed * CAMERA.speedZoom + h * CAMERA.heightZoom) * this.portraitBoost;
-        const lx = x + CAMERA.lead;
+        const lx = x + CAMERA.lead * (this.portraitBoost > 1 ? 0.35 : 1);   // 竖屏横向空间小，少往前看一点
         const ly = 1.8 + h * 0.72;
         look.set(lx, ly, 0);
         pos.set(lx, ly + CAMERA.height + dist * 0.04, dist);
