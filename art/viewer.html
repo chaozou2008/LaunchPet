@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Pet 模型预览</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  :root { --bg: #eef7e6; --card: #ffffff; --text: #1e2a44; --muted: #6b7385; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 16px 20px 4px; }
+  h1 { margin: 0; font-size: 20px; }
+  p.tip { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; padding: 16px 20px 24px; }
+  .card { background: var(--card); border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); overflow: hidden; }
+  model-viewer { width: 100%; height: 280px; background: linear-gradient(#cfe8ff, #f3fbea); }
+  .meta { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 14px; }
+  .meta span:last-child { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Launch Pet 模型预览</h1>
+  <p class="tip">拖动旋转 · 滚轮缩放 · 右键平移 · 重新运行 Blender 脚本后刷新页面即可看到新版本</p>
+</header>
+<div class="grid" id="grid"></div>
+<script>
+  const models = ["pet_hamster", "pet_cat", "pet_penguin", "pet_pig", "pet_pufferfish", "coin", "boost_ring", "mushroom_pad", "trampoline", "slingshot",
+                  "rock", "tree_a", "tree_b", "rocket"];
+  const grid = document.getElementById("grid");
+  for (const name of models) {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <model-viewer src="models/${name}.glb?t=${Date.now()}" camera-controls auto-rotate
+        rotation-per-second="20deg" shadow-intensity="1" exposure="1.05"
+        camera-orbit="30deg 70deg auto" interaction-prompt="none"></model-viewer>
+      <div class="meta"><span>${name}</span><span class="size"></span></div>`;
+    grid.appendChild(card);
+    fetch(`models/${name}.glb`, { method: "HEAD" }).then(r => {
+      const kb = (+r.headers.get("content-length") / 1024).toFixed(0);
+      card.querySelector(".size").textContent = `${kb} KB`;
+    }).catch(() => {});
+  }
+</script>
+</body>
+</html>

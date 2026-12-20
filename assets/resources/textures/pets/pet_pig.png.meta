@@ -1,0 +1,134 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "52a2e8a9-b961-454b-bec3-6e9ff71db613",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "52a2e8a9-b961-454b-bec3-6e9ff71db613@6c48a",
+      "displayName": "pet_pig",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "imageUuidOrDatabaseUri": "52a2e8a9-b961-454b-bec3-6e9ff71db613",
+        "isUuid": true,
+        "visible": false,
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "52a2e8a9-b961-454b-bec3-6e9ff71db613@f9941",
+      "displayName": "pet_pig",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": -18.5,
+        "offsetY": -8,
+        "trimX": 0,
+        "trimY": 67,
+        "width": 347,
+        "height": 266,
+        "rawWidth": 384,
+        "rawHeight": 384,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -173.5,
+            -133,
+            0,
+            173.5,
+            -133,
+            0,
+            -173.5,
+            133,
+            0,
+            173.5,
+            133,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            0,
+            317,
+            347,
+            317,
+            0,
+            51,
+            347,
+            51
+          ],
+          "nuv": [
+            0,
+            0.1328125,
+            0.9036458333333334,
+            0.1328125,
+            0,
+            0.8255208333333334,
+            0.9036458333333334,
+            0.8255208333333334
+          ],
+          "minPos": [
+            -173.5,
+            -133,
+            0
+          ],
+          "maxPos": [
+            173.5,
+            133,
+            0
+          ]
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "52a2e8a9-b961-454b-bec3-6e9ff71db613@6c48a",
+        "atlasUuid": "",
+        "trimType": "auto"
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": false,
+    "hasAlpha": true,
+    "redirect": "52a2e8a9-b961-454b-bec3-6e9ff71db613@6c48a"
+  }
+}

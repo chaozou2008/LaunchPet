@@ -1,0 +1,144 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "b32927c5-3f77-48a9-9366-1a74537f40b0",
+  "files": [],
+  "subMetas": {
+    "c27f3": {
+      "importer": "gltf-mesh",
+      "uuid": "b32927c5-3f77-48a9-9366-1a74537f40b0@c27f3",
+      "displayName": "",
+      "id": "c27f3",
+      "name": "mushroom_pad.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 2704
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f61f2": {
+      "importer": "gltf-material",
+      "uuid": "b32927c5-3f77-48a9-9366-1a74537f40b0@f61f2",
+      "displayName": "",
+      "id": "f61f2",
+      "name": "M_cream.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "dc49d": {
+      "importer": "gltf-material",
+      "uuid": "b32927c5-3f77-48a9-9366-1a74537f40b0@dc49d",
+      "displayName": "",
+      "id": "dc49d",
+      "name": "M_red.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "02a9e": {
+      "importer": "gltf-material",
+      "uuid": "b32927c5-3f77-48a9-9366-1a74537f40b0@02a9e",
+      "displayName": "",
+      "id": "02a9e",
+      "name": "M_white.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e9ace": {
+      "importer": "gltf-material",
+      "uuid": "b32927c5-3f77-48a9-9366-1a74537f40b0@e9ace",
+      "displayName": "",
+      "id": "e9ace",
+      "name": "M_grass.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "dfce9": {
+      "importer": "gltf-scene",
+      "uuid": "b32927c5-3f77-48a9-9366-1a74537f40b0@dfce9",
+      "displayName": "",
+      "id": "dfce9",
+      "name": "mushroom_pad.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "b32927c5-3f77-48a9-9366-1a74537f40b0@c27f3"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "b32927c5-3f77-48a9-9366-1a74537f40b0@f61f2",
+        "b32927c5-3f77-48a9-9366-1a74537f40b0@dc49d",
+        "b32927c5-3f77-48a9-9366-1a74537f40b0@02a9e",
+        "b32927c5-3f77-48a9-9366-1a74537f40b0@e9ace"
+      ],
+      "scenes": [
+        "b32927c5-3f77-48a9-9366-1a74537f40b0@dfce9"
+      ]
+    }
+  }
+}

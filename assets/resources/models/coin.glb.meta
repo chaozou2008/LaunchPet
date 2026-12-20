@@ -1,0 +1,110 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "2761f9c4-228c-4981-99c1-68b019593540",
+  "files": [],
+  "subMetas": {
+    "5092a": {
+      "importer": "gltf-mesh",
+      "uuid": "2761f9c4-228c-4981-99c1-68b019593540@5092a",
+      "displayName": "",
+      "id": "5092a",
+      "name": "coin.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 2084
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "df6cb": {
+      "importer": "gltf-material",
+      "uuid": "2761f9c4-228c-4981-99c1-68b019593540@df6cb",
+      "displayName": "",
+      "id": "df6cb",
+      "name": "M_gold.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a79c0": {
+      "importer": "gltf-material",
+      "uuid": "2761f9c4-228c-4981-99c1-68b019593540@a79c0",
+      "displayName": "",
+      "id": "a79c0",
+      "name": "M_gold_light_glow.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8038b": {
+      "importer": "gltf-scene",
+      "uuid": "2761f9c4-228c-4981-99c1-68b019593540@8038b",
+      "displayName": "",
+      "id": "8038b",
+      "name": "coin.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "2761f9c4-228c-4981-99c1-68b019593540@5092a"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "2761f9c4-228c-4981-99c1-68b019593540@df6cb",
+        "2761f9c4-228c-4981-99c1-68b019593540@a79c0"
+      ],
+      "scenes": [
+        "2761f9c4-228c-4981-99c1-68b019593540@8038b"
+      ]
+    }
+  }
+}

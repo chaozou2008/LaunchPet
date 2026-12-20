@@ -1,0 +1,195 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c",
+  "files": [],
+  "subMetas": {
+    "31809": {
+      "importer": "gltf-scene",
+      "uuid": "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@31809",
+      "displayName": "",
+      "id": "31809",
+      "name": "trampoline.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4812b": {
+      "importer": "gltf-mesh",
+      "uuid": "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@4812b",
+      "displayName": "",
+      "id": "4812b",
+      "name": "trampoline.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 2740
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "6185c": {
+      "importer": "gltf-material",
+      "uuid": "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@6185c",
+      "displayName": "",
+      "id": "6185c",
+      "name": "M_blue.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7fc5f": {
+      "importer": "gltf-material",
+      "uuid": "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@7fc5f",
+      "displayName": "",
+      "id": "7fc5f",
+      "name": "M_yellow.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "1291d": {
+      "importer": "gltf-material",
+      "uuid": "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@1291d",
+      "displayName": "",
+      "id": "1291d",
+      "name": "M_navy.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b4f01": {
+      "importer": "gltf-material",
+      "uuid": "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@b4f01",
+      "displayName": "",
+      "id": "b4f01",
+      "name": "M_blue_light.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4d143": {
+      "importer": "gltf-material",
+      "uuid": "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@4d143",
+      "displayName": "",
+      "id": "4d143",
+      "name": "M_yellow.001.material",
+      "userData": {
+        "gltfIndex": 4
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4e3bb": {
+      "importer": "gltf-material",
+      "uuid": "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@4e3bb",
+      "displayName": "",
+      "id": "4e3bb",
+      "name": "M_metal.material",
+      "userData": {
+        "gltfIndex": 5
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8f8ef": {
+      "importer": "gltf-material",
+      "uuid": "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@8f8ef",
+      "displayName": "",
+      "id": "8f8ef",
+      "name": "M_grey_dark.material",
+      "userData": {
+        "gltfIndex": 6
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@4812b"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@6185c",
+        "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@7fc5f",
+        "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@1291d",
+        "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@b4f01",
+        "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@4d143",
+        "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@4e3bb",
+        "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@8f8ef"
+      ],
+      "scenes": [
+        "11222ac5-7769-4a7d-b6e5-41afdd8f4f2c@31809"
+      ]
+    }
+  }
+}

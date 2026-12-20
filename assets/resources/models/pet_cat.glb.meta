@@ -1,0 +1,143 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "f0684b0d-d582-4500-a0c7-1a973c9000cc",
+  "files": [],
+  "subMetas": {
+    "8db08": {
+      "importer": "gltf-mesh",
+      "uuid": "f0684b0d-d582-4500-a0c7-1a973c9000cc@8db08",
+      "displayName": "",
+      "id": "8db08",
+      "name": "pet_cat.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 4596
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f22c2": {
+      "importer": "gltf-embeded-image",
+      "uuid": "f0684b0d-d582-4500-a0c7-1a973c9000cc@f22c2",
+      "displayName": "",
+      "id": "f22c2",
+      "name": "pet_cat_basecolor.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": false,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".jpg",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e39f7": {
+      "importer": "texture",
+      "uuid": "f0684b0d-d582-4500-a0c7-1a973c9000cc@e39f7",
+      "displayName": "",
+      "id": "e39f7",
+      "name": "UnnamedTexture.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "linear",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "f0684b0d-d582-4500-a0c7-1a973c9000cc@f22c2"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "fe079": {
+      "importer": "gltf-material",
+      "uuid": "f0684b0d-d582-4500-a0c7-1a973c9000cc@fe079",
+      "displayName": "",
+      "id": "fe079",
+      "name": "tripo_material_2bf988a1-32de-4c62-bb6c-7228a5dd0ad2.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "1e25a": {
+      "importer": "gltf-scene",
+      "uuid": "f0684b0d-d582-4500-a0c7-1a973c9000cc@1e25a",
+      "displayName": "",
+      "id": "1e25a",
+      "name": "pet_cat.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "pet_cat_basecolor",
+        "uri": "f0684b0d-d582-4500-a0c7-1a973c9000cc@f22c2"
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "f0684b0d-d582-4500-a0c7-1a973c9000cc@8db08"
+      ],
+      "skeletons": [],
+      "textures": [
+        "f0684b0d-d582-4500-a0c7-1a973c9000cc@e39f7"
+      ],
+      "materials": [
+        "f0684b0d-d582-4500-a0c7-1a973c9000cc@fe079"
+      ],
+      "scenes": [
+        "f0684b0d-d582-4500-a0c7-1a973c9000cc@1e25a"
+      ]
+    }
+  }
+}

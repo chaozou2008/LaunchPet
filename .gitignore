@@ -1,0 +1,27 @@
+# Cocos Creator
+/library/
+/temp/
+/local/
+/build/
+/profiles/
+node_modules/
+.vscode/
+.idea/
+
+# 密钥：不进仓库
+huoshanNewKey.txt
+*.key
+
+# AI 生成的原始素材 / 中间产物（游戏实际用的在 assets/ 里）
+/art/tripo_raw/
+/concept/
+/tripo-out/
+__pycache__/
+
+# AI 生成的原图（44 MB，可用 tools/gen_*.py 重新生成）；提示词 *.prompt.json 照常提交
+/art/gen/*.jpg
+/art/gen/*.png
+# 合成音频的原始 wav（游戏用 assets/resources/audio/*.mp3）
+/art/audio/
+# Blender 预览渲染图
+/art/preview/

@@ -1,0 +1,143 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "a3094c32-9a93-4f0c-8346-b950ac05fbd6",
+  "files": [],
+  "subMetas": {
+    "cfc8b": {
+      "importer": "gltf-mesh",
+      "uuid": "a3094c32-9a93-4f0c-8346-b950ac05fbd6@cfc8b",
+      "displayName": "",
+      "id": "cfc8b",
+      "name": "pet_hamster.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 4486
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d149e": {
+      "importer": "gltf-embeded-image",
+      "uuid": "a3094c32-9a93-4f0c-8346-b950ac05fbd6@d149e",
+      "displayName": "",
+      "id": "d149e",
+      "name": "pet_hamster_basecolor.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": false,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".jpg",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e39f7": {
+      "importer": "texture",
+      "uuid": "a3094c32-9a93-4f0c-8346-b950ac05fbd6@e39f7",
+      "displayName": "",
+      "id": "e39f7",
+      "name": "UnnamedTexture.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "linear",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "a3094c32-9a93-4f0c-8346-b950ac05fbd6@d149e"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "224b0": {
+      "importer": "gltf-material",
+      "uuid": "a3094c32-9a93-4f0c-8346-b950ac05fbd6@224b0",
+      "displayName": "",
+      "id": "224b0",
+      "name": "tripo_material_bc599616-393d-4292-88c9-0733109876c6.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5b7c2": {
+      "importer": "gltf-scene",
+      "uuid": "a3094c32-9a93-4f0c-8346-b950ac05fbd6@5b7c2",
+      "displayName": "",
+      "id": "5b7c2",
+      "name": "pet_hamster.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "pet_hamster_basecolor",
+        "uri": "a3094c32-9a93-4f0c-8346-b950ac05fbd6@d149e"
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "a3094c32-9a93-4f0c-8346-b950ac05fbd6@cfc8b"
+      ],
+      "skeletons": [],
+      "textures": [
+        "a3094c32-9a93-4f0c-8346-b950ac05fbd6@e39f7"
+      ],
+      "materials": [
+        "a3094c32-9a93-4f0c-8346-b950ac05fbd6@224b0"
+      ],
+      "scenes": [
+        "a3094c32-9a93-4f0c-8346-b950ac05fbd6@5b7c2"
+      ]
+    }
+  }
+}

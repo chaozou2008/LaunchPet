@@ -1,0 +1,161 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "108259f1-de69-428b-8ce0-11ece21b8679",
+  "files": [],
+  "subMetas": {
+    "40182": {
+      "importer": "gltf-mesh",
+      "uuid": "108259f1-de69-428b-8ce0-11ece21b8679@40182",
+      "displayName": "",
+      "id": "40182",
+      "name": "rocket.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 1504
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e3b4c": {
+      "importer": "gltf-material",
+      "uuid": "108259f1-de69-428b-8ce0-11ece21b8679@e3b4c",
+      "displayName": "",
+      "id": "e3b4c",
+      "name": "M_red.001.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "349c5": {
+      "importer": "gltf-material",
+      "uuid": "108259f1-de69-428b-8ce0-11ece21b8679@349c5",
+      "displayName": "",
+      "id": "349c5",
+      "name": "M_grey_dark.001.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4e3bb": {
+      "importer": "gltf-material",
+      "uuid": "108259f1-de69-428b-8ce0-11ece21b8679@4e3bb",
+      "displayName": "",
+      "id": "4e3bb",
+      "name": "M_metal.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "269c3": {
+      "importer": "gltf-material",
+      "uuid": "108259f1-de69-428b-8ce0-11ece21b8679@269c3",
+      "displayName": "",
+      "id": "269c3",
+      "name": "M_glass.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b0afa": {
+      "importer": "gltf-material",
+      "uuid": "108259f1-de69-428b-8ce0-11ece21b8679@b0afa",
+      "displayName": "",
+      "id": "b0afa",
+      "name": "M_red_dark.material",
+      "userData": {
+        "gltfIndex": 4
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b0f85": {
+      "importer": "gltf-scene",
+      "uuid": "108259f1-de69-428b-8ce0-11ece21b8679@b0f85",
+      "displayName": "",
+      "id": "b0f85",
+      "name": "rocket.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "108259f1-de69-428b-8ce0-11ece21b8679@40182"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "108259f1-de69-428b-8ce0-11ece21b8679@e3b4c",
+        "108259f1-de69-428b-8ce0-11ece21b8679@349c5",
+        "108259f1-de69-428b-8ce0-11ece21b8679@4e3bb",
+        "108259f1-de69-428b-8ce0-11ece21b8679@269c3",
+        "108259f1-de69-428b-8ce0-11ece21b8679@b0afa"
+      ],
+      "scenes": [
+        "108259f1-de69-428b-8ce0-11ece21b8679@b0f85"
+      ]
+    }
+  }
+}

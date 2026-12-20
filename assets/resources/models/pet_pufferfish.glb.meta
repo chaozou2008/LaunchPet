@@ -1,0 +1,143 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "d2e2dda2-8c40-4c39-bb2e-7a1c48c2cbbb",
+  "files": [],
+  "subMetas": {
+    "9ea1c": {
+      "importer": "gltf-mesh",
+      "uuid": "d2e2dda2-8c40-4c39-bb2e-7a1c48c2cbbb@9ea1c",
+      "displayName": "",
+      "id": "9ea1c",
+      "name": "pet_pufferfish.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 4718
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a11c7": {
+      "importer": "gltf-embeded-image",
+      "uuid": "d2e2dda2-8c40-4c39-bb2e-7a1c48c2cbbb@a11c7",
+      "displayName": "",
+      "id": "a11c7",
+      "name": "pet_pufferfish_basecolor.image",
+      "userData": {
+        "gltfIndex": 0,
+        "fixAlphaTransparencyArtifacts": true,
+        "hasAlpha": false,
+        "type": "texture"
+      },
+      "ver": "1.0.3",
+      "imported": true,
+      "files": [
+        ".jpg",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e39f7": {
+      "importer": "texture",
+      "uuid": "d2e2dda2-8c40-4c39-bb2e-7a1c48c2cbbb@e39f7",
+      "displayName": "",
+      "id": "e39f7",
+      "name": "UnnamedTexture.texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "linear",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "d2e2dda2-8c40-4c39-bb2e-7a1c48c2cbbb@a11c7"
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0446b": {
+      "importer": "gltf-material",
+      "uuid": "d2e2dda2-8c40-4c39-bb2e-7a1c48c2cbbb@0446b",
+      "displayName": "",
+      "id": "0446b",
+      "name": "tripo_material_36a8dee6-e77d-4481-9ec6-a57a2297cba4.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "110a1": {
+      "importer": "gltf-scene",
+      "uuid": "d2e2dda2-8c40-4c39-bb2e-7a1c48c2cbbb@110a1",
+      "displayName": "",
+      "id": "110a1",
+      "name": "pet_pufferfish.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "pet_pufferfish_basecolor",
+        "uri": "d2e2dda2-8c40-4c39-bb2e-7a1c48c2cbbb@a11c7"
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "d2e2dda2-8c40-4c39-bb2e-7a1c48c2cbbb@9ea1c"
+      ],
+      "skeletons": [],
+      "textures": [
+        "d2e2dda2-8c40-4c39-bb2e-7a1c48c2cbbb@e39f7"
+      ],
+      "materials": [
+        "d2e2dda2-8c40-4c39-bb2e-7a1c48c2cbbb@0446b"
+      ],
+      "scenes": [
+        "d2e2dda2-8c40-4c39-bb2e-7a1c48c2cbbb@110a1"
+      ]
+    }
+  }
+}
