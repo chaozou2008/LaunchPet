@@ -2,6 +2,7 @@ import {
     _decorator, Camera, Canvas, Color, Component, director, Director, DirectionalLight, EventKeyboard, game, Game as CCGame,
     input, Input, KeyCode, Layers, Node, profiler, ResolutionPolicy, screen, UITransform, Vec3, Vec4, view,
 } from 'cc';
+import { DEBUG } from 'cc/env';
 import { Sfx } from './audio/Sfx';
 import { Ads, Platform } from './platform';
 import { ECONOMY, LAUNCH, MAP_ORDER, MapDef, MapId, MAPS, PETS, UpgradeId, UPGRADES } from './config/balance';
@@ -37,6 +38,7 @@ class LaunchPet {
     private backdrop!: Backdrop;
     private world!: World;
     private course!: Course;
+    private mapLoading = false;
     private launcher!: Launcher;
     private pet!: Pet;
     private hud!: Hud;
@@ -51,6 +53,7 @@ class LaunchPet {
     private tmp = new Vec3();
     private tmp2 = new Vec3();
     private recordHit = false;   // 本局已经越过最佳纪录
+    private playedOnce = false;  // 本次打开游戏后玩过至少一局：之后从菜单开局也先走插屏（和 LAUNCH 一致）
     private freeRocket = false;  // 看广告换来的下一局免费火箭（3 级）
     private slow = 0;            // 破纪录慢动作剩余时间
 
@@ -154,7 +157,11 @@ class LaunchPet {
         Platform.loadingFinished();
         console.log(`[boot] ready, platform=${Platform.name}`);
 
-        // 调试 / 自动测试接口（无头 Chrome 用 tools/web/cdp.mjs 调用）
+        // 调试 / 自动测试接口（无头 Chrome 用 tools/web/cdp.mjs 调用）。只在调试包里有，发布包不暴露（防刷金币）
+        if (DEBUG) this.installDebugApi();
+    }
+
+    private installDebugApi() {
         const g = this;
         (globalThis as any).__lp = {
             press: () => g.press(),
@@ -188,12 +195,14 @@ class LaunchPet {
         const m = MAPS[id];
         this.map = m;
         this.world?.root.destroy();
+        this.mapLoading = true;
         this.course?.root.destroy();
         this.backdrop.clear();
         await this.backdrop.load(m.backdrop);
         this.world = new World(this.worldRoot, await loadTexture(m.ground), m);
         this.course = new Course(this.worldRoot, m);
         await this.course.load();
+        this.mapLoading = false;
         this.physics.rollFriction = m.rollFriction;
         this.physics.bounceFriction = m.bounceFriction;
         this.rig.cam.clearColor = new Color().fromHEX(m.sky);
@@ -201,7 +210,8 @@ class LaunchPet {
     }
 
     private async switchMap(id: MapId) {
-        if (id === this.map.id || Save.data.best < MAPS[id].unlock) return;
+        if (this.mapLoading || id === this.map.id || Save.data.best < MAPS[id].unlock) return;
+        this.closeScreen();   // 加载期间不留按钮（防止加载到一半点 PLAY）
         Save.data.map = id;
         Save.save();
         await this.applyMap(id);
@@ -222,11 +232,18 @@ class LaunchPet {
         this.hud.setHint('');
         this.closeScreen();
         this.hud.setSoundButton(true);
-        this.screen = menuScreen(this.overlay, () => this.toAim(), () => this.showShop('upgrades'), {
+        this.screen = menuScreen(this.overlay, () => { if (this.playedOnce) void this.nextRun(); else this.toAim(); }, () => this.showShop('upgrades'), {
             maps: MAP_ORDER.map((id) => ({ id, name: MAPS[id].name, unlock: MAPS[id].unlock, locked: Save.data.best < MAPS[id].unlock })),
             current: this.map.id,
             onPick: (id) => { void this.switchMap(id); },
         });
+    }
+
+    /** 从结算 / 商店回主界面：宠物放回弹弓，菜单里可以换地图 */
+    private toMenu() {
+        if (Ads.busy) return;
+        this.resetScene();
+        this.showMenu();
     }
 
     private showShop(tab: ShopTab = 'upgrades') {
@@ -240,6 +257,7 @@ class LaunchPet {
             buyPet: (id) => this.buyPet(id),
             selectPet: (id) => this.selectPet(id),
             launch: () => { void this.nextRun(); },
+            menu: () => this.toMenu(),
             freeCoins: async () => {
                 const need = Math.min(...UPGRADES.filter((u) => Save.data.levels[u.id] < u.max).map((u) => priceOf(u.id, Save.data.levels[u.id])));
                 const gift = Math.max(30, need - Save.data.coins);
@@ -384,7 +402,8 @@ class LaunchPet {
             this.flight(dt);
         }
         if (this.backdrop) this.backdrop.update(this.rig.node.position.x);
-        this.course?.update(this.physics.x, dt, this.physics.y);
+        // 换地图时旧道具层已销毁、新的还在加载：这期间不更新（否则旋转金币时访问已销毁的节点报错）
+        if (!this.mapLoading) this.course?.update(this.physics.x, dt, this.physics.y);
         this.hud?.update(dt);
         this.trail?.update(dt);
         this.dust?.update(dt);
@@ -472,6 +491,7 @@ class LaunchPet {
     }
 
     private finish(meters: number) {
+        this.playedOnce = true;
         this.state = GameState.Result;
         Platform.gameplayStop();
         this.holding = false;
@@ -498,7 +518,7 @@ class LaunchPet {
             this.closeScreen();
             this.hud.setSoundButton(true);
             this.screen = resultScreen(this.overlay, { meters, distanceCoins, pickupCoins, bonus, newBest, unlocked: unlocked[0] },
-                () => this.showShop(), () => { void this.nextRun(); }, {
+                () => this.showShop(), () => { void this.nextRun(); }, () => this.toMenu(), {
                     double: async () => {
                         if (!(await Ads.rewarded())) return false;
                         Save.data.coins += distanceCoins + pickupCoins + bonus;

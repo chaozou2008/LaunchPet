@@ -33,6 +33,7 @@ PALETTE = {
     "pine": (0.18, 0.58, 0.38), "pine_light": (0.26, 0.70, 0.45),
     "grass": (0.50, 0.82, 0.30), "glass": (0.50, 0.88, 1.00),
     "snow": (0.96, 0.98, 1.00), "cactus": (0.36, 0.72, 0.36), "cactus_dark": (0.18, 0.45, 0.22), "pink": (1.00, 0.55, 0.72),
+    "sand": (0.98, 0.82, 0.52), "sand_dark": (0.86, 0.64, 0.36),
 }
 _mats = {}
 
@@ -396,6 +397,40 @@ def make_cactus():
                           rot=(math.pi / 2, 0, a + math.pi / 2)))
     return finalize(parts, "cactus", 45)
 
+def make_sandcastle():
+    """Beach obstacle (replaces the cactus on the beach map): round keep + two side towers, crenellations, door, red flag."""
+    sd, sdd = mat("sand", 0.95), mat("sand_dark", 0.95)
+    parts = [lathe([(0, 0), (0.62, 0), (0.6, 0.12), (0.56, 0.16), (0, 0.16)], 20, [sdd], "base")]
+
+    def tower(x, r, h):
+        t = lathe([(0, 0.1), (r * 1.08, 0.1), (r, h * 0.5), (r * 0.94, h), (r * 1.12, h + 0.02), (r * 1.12, h + 0.1), (0, h + 0.1)], 16, [sd], "tower")
+        t.location.x = x
+        out = [t]
+        for k in range(6):  # crenellations
+            a = k * 2 * math.pi / 6
+            c = cube_obj(sd, r * 0.38, r * 0.38, 0.14)
+            c.location = (x + r * 0.95 * math.cos(a), r * 0.95 * math.sin(a), h + 0.17)
+            c.rotation_euler = (0, 0, a)
+            out.append(c)
+        for z in (h * 0.35, h * 0.7):  # pressed-bucket ridges
+            out.append(torus(r * 1.0, 0.025, 16, 4, sdd, loc=(x, 0, z)))
+        return out
+
+    parts += tower(0, 0.34, 1.05)
+    parts += tower(-0.42, 0.2, 0.6)
+    parts += tower(0.42, 0.2, 0.6)
+    door = sphere(0.13, mat("wood_dark", 0.8), loc=(0, -0.33, 0.26), scale=(1, 0.4, 1.25), segs=12, rings=8)
+    parts.append(door)
+    for x in (-0.42, 0.42):
+        parts.append(sphere(0.05, mat("wood_dark", 0.8), loc=(x, -0.2, 0.42), scale=(1, 0.5, 1.3), segs=8, rings=6))
+    parts.append(cone_between((0, 0, 1.15), (0, 0, 1.62), 0.015, 0.015, 6, mat("wood", 0.7)))
+    parts.append(prism([(0, 0), (0.3, -0.08), (0, -0.16)], 0.02, mat("red", 0.6), "flag"))
+    parts[-1].location = (0.01, 0.01, 1.62)
+    parts[-1].rotation_euler = (math.pi / 2, 0, 0)
+    for i, (x, y) in enumerate([(0.5, -0.38), (-0.55, -0.32)]):   # shells at the foot
+        parts.append(sphere(0.06, mat("pink" if i == 0 else "cream", 0.6), loc=(x, y, 0.18), scale=(1, 0.8, 0.45), segs=8, rings=5))
+    return finalize(parts, "sandcastle", 45)
+
 def noisy_rock(seed, r, col, loc, scale):
     random.seed(seed)
     bm = bmesh.new()
@@ -545,7 +580,12 @@ def setup_render(objs):
 def main():
     reset()
     builders = [make_coin, make_boost_ring, make_mushroom, make_trampoline, make_slingshot,
-                make_rock, make_tree_round, make_tree_pine, make_rocket, make_cactus, make_glider, make_coin_lite, make_snowman]
+                make_rock, make_tree_round, make_tree_pine, make_rocket, make_cactus, make_glider, make_coin_lite, make_snowman, make_sandcastle]
+    # 只生成部分模型：blender ... --python gen_props.py -- sandcastle snowman（不重渲预览图）
+    import sys
+    only = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if only:
+        builders = [b for b in builders if b.__name__[5:] in only]
     objs = []
     for b in builders:
         o = b()
@@ -553,7 +593,8 @@ def main():
         tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
         print(f"[gen_props] {o.name}: {tris} tris")
         objs.append(o)
-    setup_render(objs)
+    if not only:
+        setup_render(objs)
     print("[gen_props] done")
 
 main()

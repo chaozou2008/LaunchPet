@@ -46,6 +46,11 @@ export const BACKDROP: Record<string, { texture: string; transparent: boolean; d
         { texture: 'textures/bg_mid_snow', transparent: true, depth: 90, parallax: 0.005, lift: -0.06 },
         { texture: 'textures/bg_fg_snow', transparent: true, depth: 4, parallax: 0.08, lift: -0.42 },
     ],
+    beach: [
+        { texture: 'textures/bg_far_beach', transparent: false, depth: 120, parallax: 0.0015, lift: 0.08 },
+        { texture: 'textures/bg_mid_beach', transparent: true, depth: 90, parallax: 0.005, lift: -0.06 },
+        { texture: 'textures/bg_fg_beach', transparent: true, depth: 4, parallax: 0.08, lift: -0.42 },
+    ],
 };
 
 export const WORLD = {
@@ -137,7 +142,7 @@ export const PETS: { id: string; name: string; price: number }[] = [
 // 地图（DESIGN.md「地图与目标」；太空地图按决定不做）
 // ---------------------------------------------------------------------------
 
-export type MapId = 'meadow' | 'snow';
+export type MapId = 'meadow' | 'snow' | 'beach';
 
 export interface MapDef {
     id: MapId;
@@ -145,6 +150,7 @@ export interface MapDef {
     unlock: number;              // 单局最佳达到多少米解锁
     backdrop: string;            // BACKDROP 的键
     ground: string;              // 地面贴图（resources 路径）
+    groundSeamless?: boolean;    // 地面贴图本身无缝：用普通重复（默认镜像重复）
     lip: string; dirt: string; dirtDark: string;   // 地面前沿、土层断面颜色
     trees: string[];             // 后排贴片（textures/sprites/<name>）
     bushes: string[];            // 中排 / 前排贴片
@@ -172,6 +178,15 @@ export const MAPS: Record<MapId, MapDef> = {
         models: { cactus: 'snowman' },
         rollFriction: 2.2, bounceFriction: 0.93, sky: '#cfe6ff', sun: '#eef4ff',
     },
+    // 海滩：压实的湿沙，落地弹得更活（保留更多水平速度），滚动阻力介于草地和冰雪之间；障碍换成沙堡
+    beach: {
+        id: 'beach', name: 'SUNNY BEACH', unlock: 2000, backdrop: 'beach', ground: 'textures/sand', groundSeamless: true,
+        lip: '#f6e0a6', dirt: '#dcae70', dirtDark: '#bf8f55',
+        trees: ['palm_0', 'palm_1', 'palm_2', 'palm_3'],
+        bushes: ['beachbit_1', 'beachbit_2', 'beachbit_3', 'beachbit_4', 'beachbit_5'],
+        models: { cactus: 'sandcastle' },
+        rollFriction: 3.5, bounceFriction: 0.95, sky: '#a8e3ff', sun: '#fff3dc',
+    },
 };
 
-export const MAP_ORDER: MapId[] = ['meadow', 'snow'];
+export const MAP_ORDER: MapId[] = ['meadow', 'snow', 'beach'];

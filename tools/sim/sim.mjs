@@ -80,22 +80,24 @@ function shop(save) {
     return bought.join('');
 }
 
-const unlockRuns = [], firstBuyFails = [], times = [], firstRun = [];
+const unlockRuns = [], beachRuns = [], firstBuyFails = [], times = [], firstRun = [];
 let sample = '';
 for (let pl = 0; pl < PLAYERS; pl++) {
     const r = rng(1000 + pl * 31);
     const save = { coins: 0, best: 0, runs: 0, levels: Object.fromEntries(B.UPGRADES.map((u) => [u.id, 0])) };
-    let unlock = null, noBuy = 0;
+    let unlock = null, beach = null, noBuy = 0;
     for (let i = 0; i < RUNS; i++) {
         const res = playRun(save, r);
         const b = shop(save);
         if (i < 10 && !b) noBuy++;
         if (unlock === null && res.meters >= B.MAPS.snow.unlock) unlock = i + 1;
+        if (beach === null && res.meters >= B.MAPS.beach.unlock) beach = i + 1;
         times.push(res.time);
         if (i === 0) firstRun.push(res.meters);
         if (pl === 0 && LOG) sample += `${i + 1}\t${res.angle.toFixed(0)}°\t${res.meters.toFixed(0)}m\t${res.time.toFixed(1)}s\t+${res.earned}\t(pk ${res.pickups})\t${b || '-'}\n`;
     }
     unlockRuns.push(unlock ?? Infinity);
+    beachRuns.push(beach ?? Infinity);
     firstBuyFails.push(noBuy);
 }
 const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
@@ -106,3 +108,5 @@ console.log(`run length: median ${med(times).toFixed(1)} s`);
 console.log(`runs without a purchase in the first 10: median ${med(firstBuyFails)}`);
 console.log(`snow unlock (1000 m) at run: median ${med(unlockRuns)}, ` +
     `unlocked by ${unlockRuns.filter((x) => x !== Infinity).length}/${PLAYERS} players within ${RUNS} runs`);
+console.log(`beach unlock (${B.MAPS.beach.unlock} m) at run: median ${med(beachRuns)}, ` +
+    `unlocked by ${beachRuns.filter((x) => x !== Infinity).length}/${PLAYERS} players within ${RUNS} runs`);

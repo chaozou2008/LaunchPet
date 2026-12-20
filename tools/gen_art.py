@@ -35,6 +35,14 @@ ITEMS = {
                     "row with wide empty gaps, each fully visible from trunk base to tip, side view, " + MAGENTA, PAINT + ", winter"),
     "snowbits_a": ("six separate small winter items arranged in two rows with wide empty gaps: snow-covered round bushes, a small icy "
                    "blue rock with snow cap, a little snow mound with a few frosty grass blades, side view, " + MAGENTA, PAINT + ", winter"),
+    "fg_beach": ("foreground layer seen from ground level: soft out-of-focus blurred tall beach grass blades, sand mounds, "
+                 "a few big seashells and green tropical leaves along the bottom edge, filling only the bottom third of the image with an "
+                 "uneven top silhouette, the upper two thirds is " + MAGENTA, PAINT + ", shallow depth of field, blurry, summer beach"),
+    "palms_a": ("four separate cute cartoon palm trees with curved trunks and lush rounded green fronds, some with coconuts, standing in "
+                "a row with wide empty gaps, each fully visible from trunk base to the top, side view, " + MAGENTA, PAINT + ", tropical"),
+    "beachbits_a": ("six separate small beach items arranged in two rows with wide empty gaps: a small sandcastle, a tuft of green beach "
+                    "grass on a sand mound, a big pink seashell, an orange starfish on a little rock, a small tropical bush, a beach "
+                    "rock with seaweed, side view, " + MAGENTA, PAINT + ", summer beach"),
     "coin_icon": ("one single shiny thick gold coin with a raised star emblem, game UI icon, front view, centered, " + MAGENTA,
                   "glossy casual mobile game icon, bold readable shape"),
 }

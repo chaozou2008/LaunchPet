@@ -42,10 +42,11 @@ export class World {
         this.update(0);
     }
 
-    /** 草地：手绘贴图 + 卡通明暗；镜像重复避免接缝 */
+    /** 草地：手绘贴图 + 卡通明暗；默认镜像重复避免接缝，本身无缝的贴图（沙地：纹路对折很明显）用普通重复 */
     private grassMat(tex: Texture2D | null, L: number, D: number): Material {
         if (!tex) return toonHex(GRASS, { outline: 0 });
-        tex.setWrapMode(Texture2D.WrapMode.MIRRORED_REPEAT, Texture2D.WrapMode.MIRRORED_REPEAT);
+        const wrap = this.map.groundSeamless ? Texture2D.WrapMode.REPEAT : Texture2D.WrapMode.MIRRORED_REPEAT;
+        tex.setWrapMode(wrap, wrap);
         const m = toonMat(new Vec4(1, 1, 1, 1), { outline: 0, texture: tex });
         m.setProperty('tilingOffset', new Vec4(L / GRASS_TILE, D / GRASS_TILE, 0, 0));
         return m;

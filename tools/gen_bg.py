@@ -34,6 +34,15 @@ PROMPTS = {
     "snow_ground": "seamless tileable texture of stylized cartoon snow ground seen from directly above, soft hand-painted look, "
                    "white and very pale blue snow with gentle soft bumps, a few small icy sparkles and tiny blue ice patches, "
                    "even lighting, no shadows, no perspective, flat texture fills the whole image",
+    "far_beach": "bright tropical sky with soft white puffy clouds, a calm turquoise ocean stretching to the horizon with gentle "
+                 "sparkles, a few distant small green islands with palm trees fading into haze, light sandy dunes along the very bottom "
+                 "edge, horizon in the lower third, sunny summer day",
+    "mid_beach": "side view of soft golden sand dunes with clusters of cute cartoon palm trees, tropical bushes and a few beach rocks, "
+                 "the dunes fill the lower half of the image and touch the bottom edge, upper half is a perfectly flat solid "
+                 "pure magenta #FF00FF background with no gradient, crisp silhouette edges against the magenta",
+    "sand_ground": "seamless tileable texture of stylized cartoon beach sand seen from directly above, soft hand-painted look, "
+                   "warm light golden sand with subtle soft ripples, a few tiny pink and white seashells and small pebbles, "
+                   "even lighting, no shadows, no perspective, flat texture fills the whole image",
     "mid_b": "side view of gentle green meadow hills with clusters of low-poly style pine trees and round trees, some rocks, "
              "the hills fill the lower half of the image and touch the bottom edge, upper half is a perfectly flat solid pure magenta "
              "#FF00FF background with no gradient, crisp silhouette edges against the magenta",

@@ -2,7 +2,7 @@ import { Label, Node, resources, Sprite, SpriteFrame, tween, Vec3, view } from '
 import { MapId, PETS, UpgradeId, UPGRADES } from '../config/balance';
 import { priceOf } from '../game/Stats';
 import { Save } from '../save/SaveData';
-import { label, mk } from './UiFactory';
+import { label, mk, pin } from './UiFactory';
 import { button, dim, panel, popIn, SKIN, UI } from './Widgets';
 
 function coinIcon(parent: Node, size: number): Node {
@@ -35,15 +35,24 @@ export function menuScreen(parent: Node, onPlay: () => void, onShop: () => void,
     shop.node.setPosition(portrait ? 0 : vis.width * 0.18, (portrait ? -vis.height * 0.2 : -vis.height * 0.03) - 112, 0);
 
     // 地图选择：每张地图一个按钮，当前地图橙色，未解锁灰色并写明解锁条件
+    // 一排按钮，宽度按屏幕宽度均分（竖屏 720 宽也放得下 3 个）
+    const n = maps.maps.length, gap = 16;
+    const bw = Math.min(300, (vis.width - 40 - gap * (n - 1)) / n);
+    const fs = bw >= 260 ? 26 : 22;
     maps.maps.forEach((m, i) => {
         const cur = m.id === maps.current;
-        const text = m.locked ? `${m.name}  (${m.unlock} m)` : m.name;
-        const b = button(root, text, 330, 66, cur ? SKIN.orange : m.locked ? SKIN.grey : SKIN.green, () => {
+        const b = button(root, m.name, bw, 66, cur ? SKIN.orange : m.locked ? SKIN.grey : SKIN.green, () => {
             if (!m.locked && !cur) maps.onPick(m.id);
         });
-        b.label.fontSize = 26;
-        const n = maps.maps.length;
-        b.node.setPosition((i - (n - 1) / 2) * 350, -vis.height / 2 + 70, 0);
+        b.label.fontSize = fs;
+        if (m.locked) {
+            // 未解锁：名字上移，下面一行小字写解锁条件（写在一行会超出按钮）
+            b.label.fontSize = fs - 2;
+            b.label.node.setPosition(0, 11, 0);
+            const req = label(b.node, `REACH ${m.unlock} m`, fs - 9, '#fff3c4', { outline: '#3a2a12', outlineWidth: 3 });
+            req.node.setPosition(0, -15, 0);
+        }
+        b.node.setPosition((i - (n - 1) / 2) * (bw + gap), -vis.height / 2 + 70, 0);
     });
     return root;
 }
@@ -67,7 +76,7 @@ function adButton(parent: Node, text: string, w: number, h: number, run: () => P
 }
 
 /** 结算面板：距离、金币明细（数字滚动）、UPGRADE / LAUNCH 两个按钮 */
-export function resultScreen(parent: Node, r: ResultInfo, onShop: () => void, onLaunch: () => void, ads?: ResultAds): Node {
+export function resultScreen(parent: Node, r: ResultInfo, onShop: () => void, onLaunch: () => void, onMenu: () => void, ads?: ResultAds): Node {
     const vis = view.getVisibleSize();
     const root = mk('Result', parent, vis.width, vis.height);
     dim(root, vis.width, vis.height, 70);
@@ -122,6 +131,10 @@ export function resultScreen(parent: Node, r: ResultInfo, onShop: () => void, on
     shop.node.setPosition(-140, -H / 2 + 20, 0);
     const go = button(p, 'LAUNCH', 250, 92, SKIN.green, onLaunch);
     go.node.setPosition(140, -H / 2 + 20, 0);
+    // 回主界面（换地图、看标题）：放在屏幕左上角，距离数字下面，不挤面板里的按钮
+    const home = button(root, '◀ MENU', 170, 62, SKIN.grey, onMenu);
+    home.label.fontSize = 26;
+    pin(home.node, { top: 110, left: 30 });
     return root;
 }
 
@@ -132,6 +145,8 @@ export interface ShopActions {
     buyPet: (id: string) => boolean;
     selectPet: (id: string) => void;
     launch: () => void;
+    /** 回主界面 */
+    menu: () => void;
     /** 激励广告：补足到能买下一个升级的金币；返回获得的金币数（0 = 没看完） */
     freeCoins: () => Promise<number>;
     /** 激励广告：直接解锁宠物 */
@@ -271,6 +286,9 @@ export function shopScreen(parent: Node, tab: ShopTab, act: ShopActions): Node {
 
     const go = button(p, 'LAUNCH!', 320, 100, SKIN.green, act.launch);
     go.node.setPosition(0, -H / 2 + 10, 0);
+    const home = button(p, '◀ MENU', 200, 76, SKIN.grey, act.menu);
+    home.label.fontSize = 28;
+    home.node.setPosition(W / 2 - 130, -H / 2 + 10, 0);
     // 金币礼包（激励广告）：钱不够买任何一个升级时显示，补足差额
     const cheapest = () => Math.min(...UPGRADES.filter((u) => Save.data.levels[u.id] < u.max).map((u) => priceOf(u.id, Save.data.levels[u.id])));
     const fc = button(p, '\u25B6 FREE COINS', 260, 76, SKIN.orange, async () => {
