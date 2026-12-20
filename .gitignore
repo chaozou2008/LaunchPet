@@ -25,3 +25,6 @@ __pycache__/
 /art/audio/
 # Blender 预览渲染图
 /art/preview/
+# 封面原图（2560x1440）和打包产物
+/art/cover/*_raw.jpg
+/dist/

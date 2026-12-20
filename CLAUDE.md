@@ -16,7 +16,14 @@ Poki 网页小游戏《Launch Pet》（弹射萌宠）：按住蓄力、松开�
   金币磁吸 + "+1" 飘字；破纪录 0.6 秒慢动作；撞障碍震屏。
 - 宠物 ✅：商店 PETS 标签（`balance.ts` 的 `PETS`，金币解锁、选择存档），头像由 `tools/blender/render_icons.py` 渲染到 `textures/pets/`；
   开始界面有 SHOP 按钮。
-- 下一步：阶段 4（雪山 / 太空地图、竖屏测试、约 20 局解锁雪山的数值模拟）→ 阶段 5（Poki SDK、广告位、打包压缩）。
+- 阶段 4 ✅：雪山地图（1000 m 解锁，`balance.ts` 的 `MAPS`；太空地图按决定不做）、竖屏布局、切后台暂停；
+  数值用 `node tools/sim/sim.mjs [局数] [玩家数] [--log]`（纯逻辑模拟，2 秒出结果）：第 1 局约 78 m、每局约 26 s、中位数第 21 局到 1000 m。
+- 阶段 5 ✅：平台层 `platform/`（Poki / Mock，SDK 在 `build-templates/web-mobile/index.html` 加载，`?mock` 强制 Mock）；
+  广告：开下一局前插屏、结算 x2 金币 / 免费火箭、商店金币礼包、看广告解锁宠物（`platform/index.ts` 的 `Ads` 负责静音 + 暂停）；
+  包体：首次下载 6.8 MB（gzip 约 3.1 MB），`tools/compress_textures.py`（调色板 PNG）、宠物贴图 1024、BGM 异步加载。
+- 上线素材：封面 5 版 `art/cover/`（`tools/gen_cover.py`），截图 `art/store/`，英文简介 `art/store/description.md`，
+  上传包 `dist/launch-pet-web-<日期>.zip`（`bash tools/build.sh web-mobile false` 后打包）。
+- 待人工：手机真机测帧率和手感、试听音效、部署（itch.io / Cloudflare Pages 需要登录）、Poki Playtesting 提交。
 
 ## 和 DESIGN.md 不同的地方（以这里为准）
 
@@ -49,10 +56,11 @@ Poki 网页小游戏《Launch Pet》（弹射萌宠）：按住蓄力、松开�
 
 - `Boot.ts` 入口和状态机；`config/balance.ts` 全部数值；`game/PetPhysics.ts` 纯逻辑物理（可脱离引擎模拟）；
   `game/Launcher.ts` 弹弓；`game/Pet.ts` 主角表现；`game/World.ts` 地面 / 装饰；`game/CameraRig.ts`；`game/Art.ts` 材质 / 几何体 / 模型加载；
-  `game/Course.ts` 道具和碰撞；`game/Stats.ts` 升级 → 属性和价格；`save/SaveData.ts`；
+  `game/CourseLogic.ts` 道具生成 / 碰撞（纯逻辑，模拟共用）、`game/Course.ts` 道具表现；`platform/` 平台和广告；`game/Stats.ts` 升级 → 属性和价格；`save/SaveData.ts`；
   `ui/UiFactory.ts`（`mk` / `label` / `pin` / `setText`）、`ui/Widgets.ts`（面板 / 按钮）、`ui/Screens.ts`（开始 / 结算 / 商店）、`ui/Hud.ts`。
 - 3D 物体在 DEFAULT 层（透视主相机），UI 在 UI_2D 层（正交 UI 相机，priority 1）。运行时建的相机要在搭完后重设一次 visibility（见 Boot.ts）。
-- 调试接口 `window.__lp`：`press()` / `release()` / `play()` / `shop()` / `buy(id)` / `addCoins(n)` / `resetSave()`，
+- 调试接口 `window.__lp`：`press()` / `release()` / `play()` / `shop(tab)` / `buy(id)` / `buyPet(id)` / `pick(id)` / `addCoins(n)` /
+  `setBest(m)` / `switchMap(id)` / `speed(k)` / `resetSave()`，
   只读 `state` / `x` / `angle` / `best` / `coins` / `runCoins` / `save`。
 
 ## 常用命令（Git Bash，项目根目录）
@@ -64,6 +72,10 @@ node /c/ProgramData/cocos/editors/Creator/3.8.8/resources/app.asar.unpacked/node
 python tools/web/serve.py                # 预览 http://127.0.0.1:8767/build/web-mobile/index.html（禁缓存）
 node tools/web/cdp.mjs start|eval|shot|reload|stop   # 无头 Chrome（1280x720，静音，端口 9334）
 node tools/web/logs.mjs 6 "error|exception"          # 重载页面并抓控制台报错
+node tools/web/cdp.mjs click <x> <y>                  # 点击视口坐标（测按钮 / 广告）
+node tools/web/loadsize.mjs                           # 首次加载下载量（含 gzip 估算），先 build 发布包
+node tools/sim/sim.mjs 40 100                         # 数值模拟（改 balance.ts 后跑）
+WINDOW=1304,819 node tools/web/cdp.mjs start          # 视口正好 1280x720（截商店图）；WINDOW=540,960 测竖屏
 ```
 
 自动试玩一局：

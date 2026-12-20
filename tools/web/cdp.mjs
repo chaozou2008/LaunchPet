@@ -74,6 +74,11 @@ if (cmd === 'start') {
         }
     });
     console.log('clicked', x, y);
+} else if (cmd === 'viewport') {
+    // node tools/web/cdp.mjs viewport <w> <h>   把页面视口固定成精确尺寸（商店截图用）
+    const [w, h] = [Number(process.argv[3]), Number(process.argv[4])];
+    await session((send) => send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false }));
+    console.log('viewport', w, h);
 } else if (cmd === 'reload') {
     await session((send) => send('Page.navigate', { url: URL }));
     console.log('reloaded');
